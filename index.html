@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестовая задача</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <h1>Гибкое меню и модальное окно</h1>
+            <p>
+                Верхний блок показывает панель фильтров со статусом и диапазоном дат. Ниже расположены карточки с
+                условным контентом, который открывается в модальном окне с заблюренным фоном.
+            </p>
+        </section>
+
+        <section class="toolbar" aria-label="Панель фильтров">
+            <div class="field field-status">
+                <span class="field-label">Статус</span>
+                <details class="filter-dropdown" id="statusDropdown">
+                    <summary class="filter-trigger" id="statusSummary">Выберите статус</summary>
+                    <div class="filter-menu" role="listbox" aria-label="Статусы">
+                        <label class="filter-option" for="statusActive">
+                            <input id="statusActive" type="checkbox" name="status" value="Активен">
+                            <span>Активен</span>
+                        </label>
+                        <label class="filter-option" for="statusInactive">
+                            <input id="statusInactive" type="checkbox" name="status" value="Не активен">
+                            <span>Не активен</span>
+                        </label>
+                    </div>
+                </details>
+            </div>
+
+            <div class="field field-range">
+                <label class="field-label" for="dateRangeDisplay">Период</label>
+                <div class="date-range">
+                    <input
+                        class="range-display"
+                        id="dateRangeDisplay"
+                        type="text"
+                        value="03.04.2026 - 10.04.2026"
+                        readonly
+                    >
+                    <div class="range-picker" aria-label="Выбор диапазона дат">
+                        <label class="range-field" for="dateStart">
+                            <span>Дата начала</span>
+                            <input id="dateStart" type="date" value="2026-04-03">
+                        </label>
+                        <label class="range-field" for="dateEnd">
+                            <span>Дата окончания</span>
+                            <input id="dateEnd" type="date" value="2026-04-10">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button class="reset-button" type="button" id="resetButton">Сбросить</button>
+        </section>
+
+        <section class="cards" aria-label="Список сценариев">
+            <article class="card" data-type="meeting">
+                <span class="card-tag">Сценарий 01</span>
+                <h2 class="card-title">Деловая встреча</h2>
+                <p class="card-text">Условный контент для встречи с описанием площадки, времени и состава участников.</p>
+            </article>
+
+            <article class="card" data-type="weekend">
+                <span class="card-tag">Сценарий 02</span>
+                <h2 class="card-title">Выходной маршрут</h2>
+                <p class="card-text">Карточка показывает второй вариант контента, который открывается в модальном окне.</p>
+            </article>
+
+            <article class="card" data-type="team">
+                <span class="card-tag">Сценарий 03</span>
+                <h2 class="card-title">Командный выезд</h2>
+                <p class="card-text">Здесь можно вывести третий тип данных и подтвердить работу условной логики модалки.</p>
+            </article>
+        </section>
+
+        <p class="status" id="statusText">Выберите статус, задайте диапазон дат или откройте карточку, чтобы проверить поведение интерфейса.</p>
+    </main>
+
+    <div class="modal" id="modal" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-head">
+                <div>
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <p class="modal-note" id="modalNote"></p>
+                </div>
+                <button class="modal-close" type="button" id="closeModal" aria-label="Закрыть">×</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
